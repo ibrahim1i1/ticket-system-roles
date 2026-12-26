@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { useEffect, useState } from "react";
 import { supabase } from "../utils/supabase";
 import { useQuery } from "@tanstack/react-query";
-
 export function useAuth() {
     const [session, setSession] = useState<Session | null>(null);
     const [authLoading, setAuthLoading] = useState<boolean>(true);
@@ -15,9 +14,9 @@ export function useAuth() {
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
             setSession(session)
-        });
+        })
 
-        return () => subscription.unsubscribe();
+        return subscription.unsubscribe();
     }, []);
 
     const { data: role, isLoading: roleLoading } = useQuery({
@@ -32,7 +31,7 @@ export function useAuth() {
 
             if (error) throw error;
             return data.role as 'user' | 'admin';
-        },
+        }
     });
 
     return {
@@ -41,5 +40,5 @@ export function useAuth() {
         role: role ?? null,
         isAdmin: role === 'admin',
         loading: authLoading || (!!session && roleLoading),
-    };
+    }
 }
