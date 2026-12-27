@@ -4,7 +4,6 @@ A support ticket application demonstrating role-based access control (RBAC)
 enforced at the database level with Supabase Row Level Security.
 
 🔗 **Live Demo:** https://ticket-system-roles.vercel.app
-📦 **Source:** https://github.com/ibrahim1i1/ticket-system-roles
 
 ## Features
 - Email/password and Google OAuth authentication via Supabase Auth
