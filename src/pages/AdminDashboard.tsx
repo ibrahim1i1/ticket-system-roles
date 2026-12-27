@@ -38,7 +38,21 @@ export default function AdminDashboard() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['all-tickets'] });
-        }
+        },
+    });
+
+    const deleteTicketMutation = useMutation({
+        mutationFn: async (id: number) => {
+            const { error } = await supabase
+                .from('tickets')
+                .delete()
+                .eq('id', id)
+
+            if (error) throw error;
+        },
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['all-tickets'] })
+        },
     })
     return (
         <div className="min-h-screen bg-black text-white px-4 py-10">
@@ -86,28 +100,38 @@ export default function AdminDashboard() {
                                     <p className="text-xs text-zinc-400 mt-2">
                                         Status:{' '}
                                         <span
-                                        className={
-                                            ticket.status === 'resolved' ? 'text-emerald-400' : 'text-amber-400'
-                                        }
+                                            className={
+                                                ticket.status === 'resolved' ? 'text-emerald-400' : 'text-amber-400'
+                                            }
                                         >
                                             {ticket.status === 'resolved' ? 'resolved' : 'pending'}
                                         </span>
                                     </p>
                                 </div>
 
-                                <button
-                                onClick={() =>
-                                    toggleStatusMutation.mutate({ id: ticket.id, status: ticket.status})
-                                }
-                                disabled={toggleStatusMutation.isPending}
-                                className={`text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer shrink-0 border active:scale-95 ${
-                                    ticket.status === 'resolved'
-                                    ? 'bg-amber-500/10 text-amber-400 border-amber-500/20 hover:bg-amber-500/20'
-                                    : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
-                                }`}
-                                >
-                                    {ticket.status === 'resolved' ? 'Mark pending' : 'Mark resolved'}
-                                </button>
+                                <div className="flex items-center gap-2 shrink-0">
+                                    <button
+                                        onClick={() =>
+                                            toggleStatusMutation.mutate({ id: ticket.id, status: ticket.status })
+                                        }
+                                        disabled={toggleStatusMutation.isPending}
+                                        className={`text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer shrink-0 border active:scale-95 ${ticket.status === 'resolved'
+                                                ? 'bg-amber-500/10 text-amber-400 border-amber-500/20 hover:bg-amber-500/20'
+                                                : 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+                                            }`}
+                                    >
+                                        {ticket.status === 'resolved' ? 'Mark pending' : 'Mark resolved'}
+                                    </button>
+
+                                    <button
+                                    onClick={() => deleteTicketMutation.mutate(ticket.id)}
+                                    
+                                    disabled={deleteTicketMutation.isPending}
+                                        className="text-xs font-medium px-3 py-2 rounded-lg transition cursor-pointer border active:scale-95 bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
                             </div>
                         ))}
                     </div>
