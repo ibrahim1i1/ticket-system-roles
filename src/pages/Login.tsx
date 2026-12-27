@@ -28,7 +28,7 @@ export default function Login() {
         setLoading(false);
     }
 
-    async function handleGoggleLogin() {
+    async function handleGoogleLogin() {
         setLoading(true);
         setMessage(null);
         const { error } = await supabase.auth.signInWithOAuth({
@@ -54,7 +54,7 @@ export default function Login() {
                 </p>
                 <button
                     type="button"
-                    onClick={handleGoggleLogin}
+                    onClick={handleGoogleLogin}
                     className="w-full inline-flex items-center justify-center gap-3 bg-white hover:bg-zinc-200 text-black text-sm font-medium px-4 py-2.5 rounded-xl transition cursor-pointer mb-4"
                 >
                     <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -87,7 +87,7 @@ export default function Login() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder='Email adress'
+                        placeholder='Email address'
                         className='w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition'
                     />
 
@@ -118,7 +118,7 @@ export default function Login() {
                 </form>
 
                 <p className='text-xs text-zinc-400 text-center mt-6'>
-                    {isSignUp ? 'Alredy have an account?' : "Don't have an account?"}
+                    {isSignUp ? 'Already have an account?' : "Don't have an account?"}
                     <button
                         type='submit'
                         onClick={() => {
